@@ -10,6 +10,6 @@ for _ in $(seq 1 45); do
 done
 sleep 5
 adb exec-out screencap -p > screen.png
-adb logcat -d | grep -iE 'FormForge|chromium|AndroidRuntime' > app.log
+adb logcat -d | grep -E ' FormForge|AndroidRuntime' > app.log
 cat app.log | tail -60
 [ "$ok" = 1 ] || { echo 'The editor did not start'; exit 1; }
