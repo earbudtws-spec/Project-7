@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'">
+<title>FormForge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="view"></div>
+<header>
+  <button data-act="menu" title="Designs">☰</button>
+  <button id="name" data-act="rename">Untitled</button>
+  <button data-act="undo" title="Undo">↶</button>
+  <button data-act="redo" title="Redo">↷</button>
+  <button data-act="export" class="primary">Export</button>
+</header>
+<aside>
+  <button data-act="home">Home</button>
+  <button data-act="top">Top</button>
+  <button data-act="front">Front</button>
+  <button data-act="fit">Fit</button>
+  <button data-act="ortho" id="ortho">Flat</button>
+  <button data-act="snap" id="snap">1 mm</button>
+  <button data-act="theme">◐</button>
+</aside>
+<div id="hint"></div>
+<nav id="tools"></nav>
+<section id="sheet" hidden><div class="head"><b id="sheetTitle"></b><button data-act="close">✕</button></div><div id="sheetBody"></div></section>
+<div id="toast" hidden></div>
+<input id="file" type="file" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "io.github.formforge"
+    compileSdk 34
+    defaultConfig {
+        applicationId "io.github.formforge"
+        minSdk 29          // Android 10
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
+        versionName "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+    }
+}
