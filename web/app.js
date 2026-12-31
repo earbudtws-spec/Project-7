@@ -496,4 +496,5 @@ async function start() {
   document.body.dataset.ready = '1';
   console.log('FormForge ready');
 }
-start().catch(e => { console.error(String(e.stack || e).slice(0, 1500)); $('#hint').textContent = `Could not start: ${e.message}. Update Android System WebView.`; });
+start().catch(e => { console.error(String(e.stack || e).slice(0, 1500)); $('#hint').textContent = 'Please update "Android System WebView" (or Chrome) in the Play Store, then open FormForge again.';
+  console.log('FormForge needs a newer WebView'); });

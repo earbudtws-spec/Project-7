@@ -30,9 +30,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: FormForge-apk, path: FormForge.apk }
 
-  android10:
+  emulator:
     needs: apk
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 33]   # 29 is Android 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -42,20 +46,20 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 29
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
-          script: bash test/smoke.sh
+          script: bash test/smoke.sh ${{ matrix.api }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: android10-result
+          name: android-${{ matrix.api }}-result
           path: |
             *.png
             *.log
 
   release:
-    needs: [apk, android10]
+    needs: [apk, emulator]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
