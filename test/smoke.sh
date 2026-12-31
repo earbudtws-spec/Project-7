@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 # Installs the APK on a running emulator and checks that the editor starts.
-adb install FormForge.apk || exit 1
+# A freshly booted emulator can stall on install, so wait for the package manager and retry.
+for try in 1 2 3; do
+  timeout 60 adb shell pm path android >/dev/null 2>&1
+  echo "install attempt $try"
+  timeout 120 adb install -r FormForge.apk && break
+  [ "$try" = 3 ] && { echo 'Could not install the APK'; exit 1; }
+  sleep 20
+done
 adb logcat -c
-adb shell am start -W -n io.github.formforge/.MainActivity
+timeout 90 adb shell am start -W -n io.github.formforge/.MainActivity
 ok=0
 for _ in $(seq 1 45); do
   sleep 4
