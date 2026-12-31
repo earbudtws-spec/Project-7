@@ -6,7 +6,9 @@ import opentype from 'opentype.js';
 let M, CS, font;
 export async function init(wasmUrl, fontBuffer) {
   const wasm = await Module(wasmUrl ? { locateFile: () => wasmUrl } : {});
+  console.log('wasm loaded');
   wasm.setup();
+  console.log('wasm set up');
   M = wasm.Manifold; CS = wasm.CrossSection; Mesh = wasm.Mesh;
   font = opentype.parse(fontBuffer);
 }

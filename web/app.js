@@ -484,7 +484,11 @@ window.appBack = () => { if (!sheet) return false; close(); return true; };
 async function start() {
   try { if (localStorage.getItem('dark')) document.documentElement.classList.add('dark'); } catch {}
   $('#hint').textContent = 'Loading…';
-  await M.init('manifold.wasm', await (await fetch('font.ttf')).arrayBuffer());
+  console.log(`start ${navigator.userAgent}`);
+  const font = await (await fetch('font.ttf')).arrayBuffer();
+  console.log(`font ${font.byteLength}`);
+  await M.init('manifold.wasm', font);
+  console.log('engine ready');
   resize(); view([0.6, -1, 0.8]);
   let id; try { id = localStorage.getItem('last'); } catch {}
   const found = id && await tx('readonly', s => s.get(id)).catch(() => null);
@@ -492,4 +496,4 @@ async function start() {
   document.body.dataset.ready = '1';
   console.log('FormForge ready');
 }
-start().catch(e => { console.error(e); $('#hint').textContent = `Could not start: ${e.message}. Update Android System WebView.`; });
+start().catch(e => { console.error(String(e.stack || e).slice(0, 1500)); $('#hint').textContent = `Could not start: ${e.message}. Update Android System WebView.`; });
