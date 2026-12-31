@@ -79,7 +79,7 @@ function textSolid({ text, size, h }) {
     } else if (c.type === 'Z' && loop.length > 2) loops.push(loop);
   }
   if (!loops.length) return M.cube([size, size, h], true);
-  const cs = CS.evenOdd(loops);
+  const cs = new CS(loops, 'EvenOdd');
   const raw = M.extrude(cs, h, 0, 0, [1, 1], true);
   const b = raw.boundingBox();
   return raw.translate([-(b.min[0] + b.max[0]) / 2, -(b.min[1] + b.max[1]) / 2, 0]);
